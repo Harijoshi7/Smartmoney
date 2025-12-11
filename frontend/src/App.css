@@ -1,0 +1,397 @@
+/* ========= Base layout ========= */
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+  box-sizing: border-box;
+  background: radial-gradient(circle at top, #e5f0ff 0, #f3f4f6 42%, #e5e7eb 100%);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #111827;
+}
+
+/* Card container for both auth & dashboard */
+.auth-card,
+.dashboard-container {
+  width: 100%;
+  max-width: 1120px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow:
+    0 22px 45px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(148, 163, 184, 0.16);
+  padding: 1.75rem 2rem 2rem;
+}
+
+/* Auth view: center card nicely */
+.auth-root {
+  background: radial-gradient(circle at top, #1d4e92 0, #f3f4f6 42%, #e5e7eb 100%);
+}
+
+/* ========= Typography ========= */
+
+.app-title {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+}
+
+.app-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  color: #f1f2f5;
+}
+
+/* ========= Auth layout ========= */
+
+.auth-card {
+  max-width: 420px;
+}
+
+/* Tabs for Login / Register */
+.auth-tabs {
+  display: inline-flex;
+  border-radius: 999px;
+  background: #f3f4f6;
+  padding: 0.25rem;
+  margin: 1.5rem 0 1.25rem;
+}
+
+.tab-button {
+  border: none;
+  background: transparent;
+  color: #15223d;
+  padding: 0.4rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.tab-button.active {
+  background: #2563eb;
+  color: #f9fafb;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.32);
+}
+
+/* ========= Forms ========= */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-group label {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #e9ebee;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #111827;
+  font-size: 0.9rem;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.form-group input::placeholder {
+  color: #9ca3af;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.4);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.9rem;
+}
+
+.checkbox-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ========= Buttons ========= */
+
+.primary-button,
+.secondary-button,
+.danger-button {
+  border-radius: 999px;
+  border: none;
+  padding: 0.55rem 1.4rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease, transform 0.04s ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #f9fafb;
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+}
+
+.primary-button:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1d4ed8);
+  transform: translateY(-0.5px);
+}
+
+.secondary-button {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+}
+
+.secondary-button:hover {
+  background: #f3f4f6;
+}
+
+.danger-button {
+  background: #ef4444;
+  color: #f9fafb;
+}
+
+.danger-button:hover {
+  background: #dc2626;
+}
+
+/* For aligning Save on the right in forms */
+.align-right {
+  align-self: flex-end;
+}
+
+/* ========= Dashboard layout ========= */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 1.25rem;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.user-name {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+/* Grid for main area */
+.dashboard-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+  gap: 1.25rem;
+}
+
+/* Full-width card inside grid */
+.card-full {
+  grid-column: 1 / -1;
+}
+
+/* Card inside dashboard */
+.card {
+  background: #f9fafb;
+  border-radius: 14px;
+  padding: 1.1rem 1.15rem 1.25rem;
+  border: 1px solid #e5e7eb;
+}
+
+.card-title {
+  margin: 0 0 0.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Helper text */
+.error-text {
+  color: #b91c1c;
+  font-size: 0.82rem;
+}
+
+.hint-text {
+  font-size: 0.82rem;
+  color: #6b7280;
+  margin-bottom: 0.35rem;
+}
+
+/* ========= Summary card ========= */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.9rem;
+}
+
+.summary-item {
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.summary-item.income {
+  border-left: 4px solid #22c55e;
+}
+
+.summary-item.expense {
+  border-left: 4px solid #ef4444;
+}
+
+.summary-item.balance {
+  border-left: 4px solid #3b82f6;
+}
+
+.summary-label {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.summary-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* ========= Table styles ========= */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.45rem 0.55rem;
+  text-align: left;
+  border-bottom: 1px solid #5ec04a;
+}
+
+.data-table th {
+  font-weight: 500;
+  color: #6b7280;
+  background: #4b6aa8;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr:hover td {
+  background: #918508;
+}
+
+/* Income / expense pill */
+.pill {
+  display: inline-block;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+.pill.income {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+
+.pill.expense {
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+}
+
+/* ========= Charts ========= */
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.chart-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 0.8rem 1rem 1rem;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chart-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px;
+}
+
+/* ========= Responsive tweaks ========= */
+
+@media (max-width: 900px) {
+  .dashboard-main {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-card,
+  .dashboard-container {
+    padding: 1.4rem 1.1rem 1.6rem;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .app-title {
+    font-size: 1.6rem;
+  }
+}
